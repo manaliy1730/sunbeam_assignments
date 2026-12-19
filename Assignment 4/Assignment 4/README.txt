@@ -1,1 +1,0 @@
-Open index.html in a browser or VS Code Live Server. All seven pages share style.css. HTML/CSS only: forms demonstrate browser validation and do not transmit or store data. Campus SVG is an illustrative placeholder, not an actual Sunbeam photograph. Course and contact content follows the earlier assignment and is not independently verified.
