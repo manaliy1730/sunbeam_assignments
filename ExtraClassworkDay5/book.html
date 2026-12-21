@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Records</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="container">
+        <div style="width: 80%; margin: auto;">
+
+            <div class="row mt-4">
+                <label for="inputId" class="col-2 col-form-label">Id</label>
+                <div class="col-10">
+                    <input type="number" class="form-control form-control-lg" id="inputId" placeholder="book id" />
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <label for="inputName" class="col-2 col-form-label">Name</label>
+                <div class="col-10">
+                    <input type="text" class="form-control form-control-lg" id="inputName" placeholder="book name" />
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <label for="inputPrice" class="col-2 col-form-label">Price</label>
+                <div class="col-10">
+                    <input type="number" class="form-control form-control-lg" id="inputPrice"
+                        placeholder="book price" />
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <label for="inputAuthor" class="col-2 col-form-label">Author</label>
+                <div class="col-10">
+                    <input type="text" class="form-control form-control-lg" id="inputAuthor"
+                        placeholder="book author" />
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <label for="inputType" class="col-2 col-form-label">Type</label>
+                <div class="col-10">
+                    <input type="text" class="form-control form-control-lg" id="inputType" placeholder="book type" />
+                </div>
+            </div>
+
+            <div class="row mt-3">
+                <div class="col-12">
+                    <button type="button" class="theme-primary btn-solid btn-styled"
+                        onclick="saveProduct()">Save</button>
+
+                    <button type="button" class="btn-outline theme-success">
+                        <onclick="totalPrice()">Total price
+                    </button>
+                </div>
+            </div>
+
+            <table class="table table-hover mt-3">
+
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Author</th>
+                        <th>Type</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tbody_id">
+                </tbody>
+
+                <tfoot>
+                    <tr>
+                        <th colspan="2">Total</th>
+                        <th id="totalPrice">0</th>
+                        <th colspan="2"></th>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+        </div>
+    </div>
+
+    <script>
+
+        let total = 0;
+
+        function saveProduct() {
+
+            const id = document.getElementById("inputId").value;
+            const name = document.getElementById("inputName").value;
+            const price = document.getElementById("inputPrice").value;
+            const author = document.getElementById("inputAuthor").value;
+            const type = document.getElementById("inputType").value;
+
+            const tbody = document.getElementById("tbody_id");
+
+            const row = `<tr>
+                <td>${id}</td>
+                <td>${name}</td>
+                <td>${price}</td>
+                <td>${author}</td>
+                <td>${type}</td>
+            </tr>`;
+
+            tbody.innerHTML += row;
+
+            total = total + Number(price);
+
+            document.getElementById("totalPrice").innerHTML = total;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
