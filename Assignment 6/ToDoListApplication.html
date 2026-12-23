@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0edff;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px #c5baff;
+        }
+
+        h1 {
+            text-align: center;
+            color: #171735;
+        }
+
+        .input-box {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background: #7135dc;
+            color: white;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .stats div {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            background: #e3f1ff;
+        }
+
+        .stats div:last-child {
+            background: #e4f8e7;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        li.completed {
+            background: #e1f7e3;
+        }
+
+        li.completed span {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        li span {
+            flex: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .delete-btn {
+            background: #ef2020;
+            color: white;
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>📋 To-Do List</h1>
+
+        <div class="input-box">
+            <input type="text" id="taskInput" placeholder="Enter a task...">
+
+            <button class="add-btn" onclick="addTask()">
+                + Add Task
+            </button>
+        </div>
+
+        <div class="stats">
+            <div>Total Tasks: <b id="total">0</b></div>
+            <div>Completed: <b id="completed">0</b></div>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        let total = 0;
+        let completed = 0;
+
+        function updateCount() {
+            document.getElementById("total").textContent = total;
+            document.getElementById("completed").textContent = completed;
+        }
+
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let task = input.value.trim();
+
+            if (task === "") {
+                alert("Please enter a task!");
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            let checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+
+            let span = document.createElement("span");
+            span.textContent = task;
+
+            let deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "🗑";
+            deleteBtn.className = "delete-btn";
+
+            checkbox.onchange = function () {
+                li.classList.toggle("completed");
+
+                if (checkbox.checked)
+                    completed++;
+                else
+                    completed--;
+
+                updateCount();
+            };
+
+            deleteBtn.onclick = function () {
+                if (checkbox.checked)
+                    completed--;
+
+                total--;
+                li.remove();
+                updateCount();
+            };
+
+            li.appendChild(checkbox);
+            li.appendChild(span);
+            li.appendChild(deleteBtn);
+
+            document.getElementById("taskList").appendChild(li);
+
+            total++;
+            updateCount();
+
+            input.value = "";
+            input.focus();
+        }
+
+        document.getElementById("taskInput")
+            .addEventListener("keydown", function (event) {
+                if (event.key === "Enter")
+                    addTask();
+            });
+    </script>
+
+</body>
+
+</html>
