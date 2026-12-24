@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# environment variables
+.env
+.env.local
+
+# logs
+*.log
+npm-debug.log*
+
+# build files
+dist/
+build/
+
+# system files
+.DS_Store
+Thumbs.db
+
+# temporary files
+*.tmp
+*.bak
+
+# coverage
+coverage/
